@@ -130,7 +130,7 @@ export function Settings() {
           <div className="flex items-center gap-2">
             <Server className="w-4 h-4 text-emerald-500" />
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-              {t.nodeTitle} · {network === 'testnet' ? t.networkTestnet : t.networkRegtest}
+              {t.nodeTitle} · {t.networkRegtest}
             </h2>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400">

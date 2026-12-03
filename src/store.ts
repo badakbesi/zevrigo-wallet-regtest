@@ -33,7 +33,7 @@ interface Settings {
 }
 
 const SETTINGS_KEY = 'zevrigo-wallet-settings-v1';
-// Bawaan regtest: jaringan demo publik (DEC-34, TSK-M61). Testnet publik belum diluncurkan.
+// Satu-satunya jaringan yang didukung wallet ini (DEC-34, TSK-M61): regtest, jaringan demo publik.
 const DEFAULT_SETTINGS: Settings = { network: 'regtest', rpcUrls: {}, language: 'id', theme: 'dark', lockApp: true };
 
 function loadSettings(): Settings {

@@ -3,7 +3,8 @@ import { TEXT } from './i18n';
 import { paymentUri } from './qrcode';
 import { isPaymentUri, paymentErrorText, readPayment } from './uri';
 
-// W5 (regtest) dan W10 (testnet): alamat pertama frasa uji W1 (Spesifikasi Wallet v0.1 Bagian 4).
+// W5 (regtest): alamat pertama frasa uji W1 (Spesifikasi Wallet v0.1 Bagian 4). W10 (testnet) dipakai untuk menguji
+// deteksi alamat jaringan lain yang keliru ditempel saat wallet memakai regtest (satu-satunya jaringan yang didukung).
 const W5 = 'rzvrg1qtfhjsfflxh307x4skzrt3jrlwvg4jes32ljmut9fsxyrd939mseq59qlxg';
 const W10 = 'tzvrg1qtfhjsfflxh307x4skzrt3jrlwvg4jes32ljmut9fsxyrd939mseq4f4dkt';
 
@@ -12,7 +13,6 @@ describe('URI pembayaran', () => {
     expect(readPayment(`  ${W5} `, 'regtest')).toEqual({ ok: true, uri: false, address: W5 });
     expect(readPayment(paymentUri(W5), 'regtest')).toEqual({ ok: true, uri: true, address: W5 });
     expect(readPayment(paymentUri(W5, '0.25'), 'regtest')).toEqual({ ok: true, uri: true, address: W5, amount: '0.25' });
-    expect(readPayment(`zevrigo:${W10}?amount=1.50`, 'testnet')).toEqual({ ok: true, uri: true, address: W10, amount: '1.5' });
     expect(readPayment(`ZEVRIGO:${W5.toUpperCase()}?AMOUNT=2`, 'regtest')).toEqual({
       ok: true,
       uri: true,

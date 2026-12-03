@@ -6,6 +6,8 @@ node_modules/
 dist/
 *.tsbuildinfo
 src-tauri/gen/
+# Cadangan proyek Android lama sebelum identifier disegarkan (jalur mutlak PC pencipta, sama seperti gen/ di atas).
+src-tauri/gen_android_sebelum_*/
 
 # Konfigurasi editor lokal
 .vscode/

@@ -36,10 +36,9 @@ fn code<T>(result: Result<T, CommandError>) -> Option<&'static str> {
 }
 
 #[test]
-fn parses_only_testnet_and_regtest() {
-    assert_eq!(parse_network("testnet"), Ok(Network::Testnet));
+fn parses_only_regtest() {
     assert_eq!(parse_network("regtest"), Ok(Network::Regtest));
-    for name in ["mainnet", "Testnet", "", "regtest "] {
+    for name in ["testnet", "mainnet", "Regtest", "", "regtest "] {
         assert_eq!(code(parse_network(name)), Some("network"), "{name:?}");
     }
 }
@@ -259,7 +258,6 @@ fn restores_wallet_and_keeps_last_receive_address() {
         Ok(String::from(W5))
     );
     assert!(wallet_info_in(&datadir, Network::Regtest).exists);
-    assert!(!wallet_info_in(&datadir, Network::Testnet).exists);
     assert_eq!(
         receive_address_in(&datadir, Network::Regtest),
         Ok(String::from(W5))
@@ -290,10 +288,6 @@ fn restores_wallet_and_keeps_last_receive_address() {
             PASSWORD
         )),
         Some("wallet_exists")
-    );
-    assert_eq!(
-        code(receive_address_in(&datadir, Network::Testnet)),
-        Some("wallet_missing")
     );
     let _ = std::fs::remove_dir_all(&datadir);
 }
@@ -369,10 +363,6 @@ fn lists_receive_addresses_newest_first_without_changing_wallet() {
         list_addresses_in(&datadir, Network::Regtest).map(|list| list.addresses),
         Ok(expected)
     );
-    assert_eq!(
-        code(list_addresses_in(&datadir, Network::Testnet)),
-        Some("wallet_missing")
-    );
     let _ = std::fs::remove_dir_all(&datadir);
 }
 
@@ -444,18 +434,17 @@ fn deletes_wallet_only_with_password_then_restores_again() {
 }
 
 #[test]
-fn explorer_link_only_for_regtest_and_lowercase_hex_txid() {
+fn explorer_link_requires_lowercase_hex_txid() {
     let txid = "ab".repeat(32);
-    assert_eq!(DEMO_EXPLORER_URL, "https://demo-explorer.zevrigo.online");
+    assert_eq!(
+        DEMO_EXPLORER_URL,
+        "https://zevrigo-regtest-explorer.zevrigo.online"
+    );
     assert_eq!(
         explorer_tx_url(Network::Regtest, &txid),
         Ok(format!(
-            "https://demo-explorer.zevrigo.online/tx/?id={txid}"
+            "https://zevrigo-regtest-explorer.zevrigo.online/tx/?id={txid}"
         ))
-    );
-    assert_eq!(
-        code(explorer_tx_url(Network::Testnet, &txid)),
-        Some("no_explorer")
     );
     let bad = [
         String::new(),
@@ -477,17 +466,12 @@ fn explorer_link_only_for_regtest_and_lowercase_hex_txid() {
 }
 
 #[test]
-fn regtest_defaults_to_demo_gateway_and_testnet_to_local_node() {
-    assert_eq!(DEMO_RPC_URL, "https://demo-gerbang-rpc.zevrigo.online");
+fn regtest_defaults_to_demo_gateway() {
+    assert_eq!(
+        DEMO_RPC_URL,
+        "https://zevrigo-regtest-gerbang-rpc.zevrigo.online"
+    );
     assert_eq!(wallet_default_rpc_url(Network::Regtest), DEMO_RPC_URL);
-    assert_eq!(
-        wallet_default_rpc_url(Network::Testnet),
-        zevrigo_cli::default_rpc_url(Network::Testnet)
-    );
-    assert_eq!(
-        wallet_default_rpc_url(Network::Testnet),
-        "http://127.0.0.1:18801"
-    );
 }
 
 #[test]
@@ -571,10 +555,5 @@ fn unlocks_app_only_with_wallet_password() {
         Some("wrong_password")
     );
     assert_eq!(unlock_in(&datadir, Network::Regtest, PASSWORD), Ok(()));
-    // Password regtest tidak membuka wallet testnet yang belum ada.
-    assert_eq!(
-        code(unlock_in(&datadir, Network::Testnet, PASSWORD)),
-        Some("wallet_missing")
-    );
     let _ = std::fs::remove_dir_all(&datadir);
 }

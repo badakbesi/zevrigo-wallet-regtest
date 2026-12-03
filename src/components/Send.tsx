@@ -244,7 +244,7 @@ export function Send() {
                 spellCheck={false}
                 value={recipient}
                 onChange={(e) => changeRecipient(e.target.value)}
-                placeholder={network === 'testnet' ? 'tzvrg1…' : 'rzvrg1…'}
+                placeholder="rzvrg1…"
                 className={`${inputClass} font-mono min-w-0 flex-1`}
                 required
               />

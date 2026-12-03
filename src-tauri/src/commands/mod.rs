@@ -13,8 +13,8 @@ use tauri_plugin_opener::OpenerExt as _;
 use zeroize::Zeroizing;
 use zevrigo_cli::{
     Balance, Cli, CliError, Expected, History, HistoryEntry, Preview, Protection, Sent, Spend,
-    WalletFileError, check_new_password, default_rpc_url, history_path, load_network, network_name,
-    next_address, os_random, show_phrase, wallet_path, wallet_restore,
+    WalletFileError, check_new_password, history_path, load_network, network_name, next_address,
+    os_random, show_phrase, wallet_path, wallet_restore,
 };
 use zevrigo_primitives::{Amount, Network, OutputKind};
 use zevrigo_wallet_core::{
@@ -27,7 +27,7 @@ pub const DATADIR_ENV: &str = "ZEVRIGO_WALLET_DATADIR";
 
 /// Gerbang RPC publik jaringan demo regtest (DEC-34, TSK-M53): alamat node bawaan wallet untuk regtest (TSK-M61). Sejak
 /// 0.3.2 host domain resmi `zevrigo.online` (DEC-42).
-pub const DEMO_RPC_URL: &str = "https://demo-gerbang-rpc.zevrigo.online";
+pub const DEMO_RPC_URL: &str = "https://zevrigo-regtest-gerbang-rpc.zevrigo.online";
 
 /// Alamat node bawaan wallet: regtest memakai gerbang demo publik [`DEMO_RPC_URL`], jaringan lain node di komputer sendiri
 /// (alamat bawaan CLI). Pengguna bisa menggantinya di Pengaturan.
@@ -35,7 +35,6 @@ pub const DEMO_RPC_URL: &str = "https://demo-gerbang-rpc.zevrigo.online";
 pub fn wallet_default_rpc_url(network: Network) -> String {
     match network {
         Network::Regtest => DEMO_RPC_URL.to_owned(),
-        Network::Testnet | Network::Mainnet => default_rpc_url(network),
     }
 }
 
@@ -131,18 +130,17 @@ pub fn error_code(error: &CliError) -> &'static str {
     }
 }
 
-/// Jaringan dari nama antarmuka: hanya `testnet` dan `regtest`.
+/// Jaringan dari nama antarmuka: hanya `regtest` (satu-satunya jaringan yang didukung repo ini).
 ///
 /// # Errors
 ///
 /// Kode `network` untuk nama lain.
 pub fn parse_network(name: &str) -> Result<Network, CommandError> {
     match name {
-        "testnet" => Ok(Network::Testnet),
         "regtest" => Ok(Network::Regtest),
         _ => Err(CommandError::new(
             "network",
-            format!("jaringan tidak dikenal: {name} (pilih testnet atau regtest)"),
+            format!("jaringan tidak dikenal: {name} (pilih regtest)"),
         )),
     }
 }
@@ -459,7 +457,7 @@ pub fn new_address_in(datadir: &Path, network: Network) -> Result<String, Comman
 }
 
 /// Explorer resmi jaringan demo regtest (`SUMBER_RESMI.md` repo inti, DEC-42). Testnet belum punya explorer publik.
-pub const DEMO_EXPLORER_URL: &str = "https://demo-explorer.zevrigo.online";
+pub const DEMO_EXPLORER_URL: &str = "https://zevrigo-regtest-explorer.zevrigo.online";
 
 /// Tautan halaman transaksi `txid` di explorer resmi jaringan `network` (RENCANA_T9 F5): hanya regtest, dan hanya txid 64
 /// huruf hex kecil, jadi tautan tidak bisa dibelokkan ke alamat lain.

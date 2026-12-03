@@ -4,12 +4,11 @@
  * atau 1, bit sisa nol. Wallet di Rust tetap memeriksa ulang sebelum menyusun transaksi.
  */
 
-export type WalletNetwork = 'testnet' | 'regtest';
+export type WalletNetwork = 'regtest';
 
-export const NETWORKS: readonly WalletNetwork[] = ['testnet', 'regtest'];
+export const NETWORKS: readonly WalletNetwork[] = ['regtest'];
 
 export const NETWORK_HRP: Record<WalletNetwork, string> = {
-  testnet: 'tzvrg',
   regtest: 'rzvrg',
 };
 

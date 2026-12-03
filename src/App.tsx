@@ -15,7 +15,6 @@ import { Receive } from './components/Receive';
 import { Send } from './components/Send';
 import { Settings } from './components/Settings';
 import { ShownErrorBox } from './components/ui';
-import { NETWORKS } from './lib/address';
 import { shownError } from './lib/errors';
 import { TEXT } from './lib/i18n';
 import { lockAfterHidden } from './lib/lock';
@@ -25,7 +24,7 @@ const REFRESH_MS = 20_000;
 
 export default function App() {
   const state = useWallet();
-  const { language, theme, network, tab, info, infoError, connection, chain, setTab, setNetwork, setLanguage, setTheme } =
+  const { language, theme, network, tab, info, infoError, connection, chain, setTab, setLanguage, setTheme } =
     state;
   const t = TEXT[language];
   const isLocked = Boolean(info?.exists) && state.lockApp && state.locked;
@@ -164,24 +163,6 @@ export default function App() {
                 <span className="hidden sm:inline">{t.lockNow}</span>
               </button>
             )}
-            <div
-              role="group"
-              aria-label={t.networkLabel}
-              className="inline-flex p-0.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800"
-            >
-              {NETWORKS.map((net) => (
-                <button
-                  key={net}
-                  type="button"
-                  onClick={() => void setNetwork(net)}
-                  className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors ${
-                    network === net ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                  }`}
-                >
-                  {net === 'testnet' ? t.networkTestnet : t.networkRegtest}
-                </button>
-              ))}
-            </div>
             <button
               type="button"
               aria-label={t.toggleLanguage}
